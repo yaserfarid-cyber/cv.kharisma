@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+<<<<<<< HEAD
 
     <style>
         .user-box {
@@ -52,6 +53,8 @@
             background: #b91c1c;
         }
     </style>
+=======
+>>>>>>> b5f53bc857b4b3bd93a3347a185752fdb8da528a
 </head>
 <body>
 
@@ -90,6 +93,7 @@
 
         <div class="menu-title">Operasional</div>
 
+<<<<<<< HEAD
         <a href="{{ route('pembayaran.index') }}" class="{{ request()->routeIs('pembayaran.*') ? 'active' : '' }}">
             <span>💳</span> Pembayaran
         </a>
@@ -104,6 +108,21 @@
 
         <a href="{{ route('servis.index') }}" class="{{ request()->routeIs('servis.*') ? 'active' : '' }}">
             <span>🛠️</span> Servis Kendaraan
+=======
+        <a   href="{{ route('pembayaran.index') }}" class="{{ request()->routeIs('pembayaran.*') ? 'active' : '' }}">
+    <span>💳</span> Pembayaran
+        </a>
+
+       <a href="{{ route('pengembalian.index') }}" class="{{ request()->routeIs('pengembalian.*') ? 'active' : '' }}">
+    <span>↩️</span> Pengembalian
+       </a>
+        <a href="{{ route('denda.index') }}" class="{{ request()->routeIs('denda.*') ? 'active' : '' }}">
+    <span>⚠️</span> Denda & Kerusakan
+        </a>
+
+       <a href="{{ route('servis.index') }}" class="{{ request()->routeIs('servis.*') ? 'active' : '' }}">
+    <span>🛠️</span> Servis Kendaraan
+>>>>>>> b5f53bc857b4b3bd93a3347a185752fdb8da528a
         </a>
 
         <div class="menu-title">Dokumen & Laporan</div>
@@ -139,6 +158,7 @@
             </div>
 
             <div class="user-box">
+<<<<<<< HEAD
                 <div class="user-avatar">
                     {{ strtoupper(substr(Auth::user()->name ?? 'A', 0, 1)) }}
                 </div>
@@ -154,6 +174,13 @@
                         Logout
                     </button>
                 </form>
+=======
+                <div class="user-avatar">A</div>
+                <div class="user-info">
+                    <strong>Admin Rental</strong>
+                    <span>Administrator</span>
+                </div>
+>>>>>>> b5f53bc857b4b3bd93a3347a185752fdb8da528a
             </div>
         </header>
 

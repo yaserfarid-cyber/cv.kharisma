@@ -1,7 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+<<<<<<< HEAD
 use App\Http\Controllers\AuthController;
+=======
+>>>>>>> b5f53bc857b4b3bd93a3347a185752fdb8da528a
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MobilController;
 use App\Http\Controllers\PelangganController;
@@ -13,6 +16,7 @@ use App\Http\Controllers\DendaController;
 use App\Http\Controllers\ServisKendaraanController;
 use App\Http\Controllers\LaporanController;
 
+<<<<<<< HEAD
 /*
 |--------------------------------------------------------------------------
 | Auth Routes
@@ -107,3 +111,22 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/laporan-rental', [LaporanController::class, 'index'])
         ->name('laporan.index');
 });
+=======
+Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+Route::resource('mobil', MobilController::class);
+Route::resource('pelanggan', PelangganController::class);
+Route::resource('paket', PaketController::class);
+Route::resource('transaksi', TransaksiController::class);
+
+Route::patch('/transaksi/{id}/selesai', [TransaksiController::class, 'selesai'])
+    ->name('transaksi.selesai');
+
+Route::resource('pembayaran', PembayaranController::class);
+Route::resource('pengembalian', PengembalianController::class);
+Route::resource('denda', DendaController::class);
+Route::resource('servis', ServisKendaraanController::class);
+
+Route::get('/laporan-rental', [LaporanController::class, 'index'])
+    ->name('laporan.index');
+>>>>>>> b5f53bc857b4b3bd93a3347a185752fdb8da528a
