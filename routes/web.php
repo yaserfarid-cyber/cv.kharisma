@@ -1,10 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-<<<<<<< HEAD
 use App\Http\Controllers\AuthController;
-=======
->>>>>>> b5f53bc857b4b3bd93a3347a185752fdb8da528a
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MobilController;
 use App\Http\Controllers\PelangganController;
@@ -16,12 +13,10 @@ use App\Http\Controllers\DendaController;
 use App\Http\Controllers\ServisKendaraanController;
 use App\Http\Controllers\LaporanController;
 
-<<<<<<< HEAD
 /*
 |--------------------------------------------------------------------------
 | Auth Routes
 |--------------------------------------------------------------------------
-| Route untuk login, register, dan logout.
 */
 
 Route::get('/login', [AuthController::class, 'showLogin'])
@@ -49,11 +44,25 @@ Route::middleware(['auth'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Dashboard utama admin / owner / karyawan
+    | Redirect halaman awal berdasarkan role
     |--------------------------------------------------------------------------
     */
 
-    Route::get('/', [DashboardController::class, 'index'])
+    Route::get('/', function () {
+        if (auth()->user()->role === 'customer') {
+            return redirect()->route('customer.dashboard');
+        }
+
+        return redirect()->route('dashboard');
+    });
+
+    /*
+    |--------------------------------------------------------------------------
+    | Dashboard Admin / Owner / Karyawan
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])
@@ -79,8 +88,28 @@ Route::middleware(['auth'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Menu utama aplikasi rental mobil
+    | Route khusus Customer
     |--------------------------------------------------------------------------
+    | Route ini dipakai oleh dashboard user agar tidak masuk ke halaman admin.
+    */
+
+    Route::get('/customer/mobil', [MobilController::class, 'customerIndex'])
+        ->name('customer.mobil.index');
+
+    Route::get('/customer/paket', [PaketController::class, 'customerIndex'])
+        ->name('customer.paket.index');
+
+    Route::get('/customer/transaksi', [TransaksiController::class, 'customerIndex'])
+        ->name('customer.transaksi.index');
+
+    Route::get('/customer/pembayaran', [PembayaranController::class, 'customerIndex'])
+        ->name('customer.pembayaran.index');
+
+    /*
+    |--------------------------------------------------------------------------
+    | Route Admin / Owner / Karyawan
+    |--------------------------------------------------------------------------
+    | Route ini tetap untuk halaman admin.
     */
 
     Route::resource('mobil', MobilController::class);
@@ -88,6 +117,12 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('pelanggan', PelangganController::class);
 
     Route::resource('paket', PaketController::class);
+
+    Route::get('/customer/transaksi/create/{mobil}', [TransaksiController::class, 'customerCreate'])
+    ->name('customer.transaksi.create');
+
+    Route::post('/customer/transaksi/store', [TransaksiController::class, 'customerStore'])
+    ->name('customer.transaksi.store');
 
     Route::resource('transaksi', TransaksiController::class);
 
@@ -110,23 +145,28 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/laporan-rental', [LaporanController::class, 'index'])
         ->name('laporan.index');
+
+        /*
+|--------------------------------------------------------------------------
+| Dokumen & Laporan
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/invoice', [LaporanController::class, 'invoice'])
+    ->name('invoice.index');
+
+Route::get('/laporan-keuangan', [LaporanController::class, 'keuangan'])
+    ->name('laporan.keuangan');
+
+/*
+|--------------------------------------------------------------------------
+| Sistem
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/manajemen-user', [LaporanController::class, 'manajemenUser'])
+    ->name('manajemen-user.index');
+
+Route::get('/pengaturan', [LaporanController::class, 'pengaturan'])
+    ->name('pengaturan.index');
 });
-=======
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-
-Route::resource('mobil', MobilController::class);
-Route::resource('pelanggan', PelangganController::class);
-Route::resource('paket', PaketController::class);
-Route::resource('transaksi', TransaksiController::class);
-
-Route::patch('/transaksi/{id}/selesai', [TransaksiController::class, 'selesai'])
-    ->name('transaksi.selesai');
-
-Route::resource('pembayaran', PembayaranController::class);
-Route::resource('pengembalian', PengembalianController::class);
-Route::resource('denda', DendaController::class);
-Route::resource('servis', ServisKendaraanController::class);
-
-Route::get('/laporan-rental', [LaporanController::class, 'index'])
-    ->name('laporan.index');
->>>>>>> b5f53bc857b4b3bd93a3347a185752fdb8da528a

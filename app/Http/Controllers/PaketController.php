@@ -24,6 +24,23 @@ class PaketController extends Controller
         return view('paket.index', compact('pakets', 'keyword'));
     }
 
+    public function customerIndex(Request $request)
+    {
+        $keyword = $request->keyword;
+
+        $pakets = Paket::when($keyword, function ($query) use ($keyword) {
+                $query->where('kode_paket', 'like', '%' . $keyword . '%')
+                    ->orWhere('nama_paket', 'like', '%' . $keyword . '%')
+                    ->orWhere('keterangan', 'like', '%' . $keyword . '%')
+                    ->orWhere('status', 'like', '%' . $keyword . '%');
+            })
+            ->where('status', 'aktif')
+            ->orderBy('id', 'DESC')
+            ->get();
+
+        return view('user.paket.index', compact('pakets', 'keyword'));
+    }
+
     public function create()
     {
         return view('paket.create');

@@ -28,6 +28,32 @@ class PembayaranController extends Controller
         return view('pembayaran.index', compact('pembayarans', 'keyword'));
     }
 
+    public function customerIndex(Request $request)
+    {
+        $keyword = $request->keyword;
+
+        $pembayarans = Pembayaran::with('pelanggan')
+            ->whereHas('pelanggan', function ($q) {
+                $q->where('user_id', auth()->id());
+            })
+            ->when($keyword, function ($query) use ($keyword) {
+                $query->where(function ($q) use ($keyword) {
+                    $q->where('metode_bayar', 'like', '%' . $keyword . '%')
+                        ->orWhere('status_bayar', 'like', '%' . $keyword . '%')
+                        ->orWhere('tanggal_bayar', 'like', '%' . $keyword . '%')
+                        ->orWhereHas('pelanggan', function ($p) use ($keyword) {
+                            $p->where('keterangan', 'like', '%' . $keyword . '%')
+                                ->orWhere('no_polisi', 'like', '%' . $keyword . '%')
+                                ->orWhere('kode_paket', 'like', '%' . $keyword . '%');
+                        });
+                });
+            })
+            ->orderBy('id', 'DESC')
+            ->get();
+
+        return view('user.pembayaran.index', compact('pembayarans', 'keyword'));
+    }
+
     public function create()
     {
         $pelanggans = Pelanggan::orderBy('id', 'DESC')->get();

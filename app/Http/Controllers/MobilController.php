@@ -7,11 +7,31 @@ use Illuminate\Http\Request;
 
 class MobilController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    | Halaman Admin
+    |--------------------------------------------------------------------------
+    */
+
     public function index()
     {
         $mobils = Mobil::orderBy('id', 'DESC')->get();
 
         return view('mobil.index', compact('mobils'));
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Halaman Customer
+    |--------------------------------------------------------------------------
+    | Ini halaman khusus user/customer agar tidak masuk ke halaman admin.
+    */
+
+    public function customerIndex()
+    {
+        $mobils = Mobil::orderBy('id', 'DESC')->get();
+
+        return view('user.mobil.index', compact('mobils'));
     }
 
     public function create()
@@ -43,7 +63,9 @@ class MobilController extends Controller
             'status' => $request->status,
         ]);
 
-        return redirect()->route('mobil.index')->with('success', 'Data mobil berhasil ditambahkan.');
+        return redirect()
+            ->route('mobil.index')
+            ->with('success', 'Data mobil berhasil ditambahkan.');
     }
 
     public function show(string $id)
@@ -86,7 +108,9 @@ class MobilController extends Controller
             'status' => $request->status,
         ]);
 
-        return redirect()->route('mobil.index')->with('success', 'Data mobil berhasil diubah.');
+        return redirect()
+            ->route('mobil.index')
+            ->with('success', 'Data mobil berhasil diubah.');
     }
 
     public function destroy(string $id)
@@ -94,6 +118,8 @@ class MobilController extends Controller
         $mobil = Mobil::findOrFail($id);
         $mobil->delete();
 
-        return redirect()->route('mobil.index')->with('success', 'Data mobil berhasil dihapus.');
+        return redirect()
+            ->route('mobil.index')
+            ->with('success', 'Data mobil berhasil dihapus.');
     }
 }
