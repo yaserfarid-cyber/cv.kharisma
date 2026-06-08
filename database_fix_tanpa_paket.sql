@@ -1,0 +1,2 @@
+ALTER TABLE detail_transaksis
+MODIFY paket_id BIGINT UNSIGNED NULL DEFAULT NULL;
